@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Web Page</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    header {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: #2575fc;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #f0f0f0;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>✨ Welcome to My First Web Page ✨</header>
+  <button onclick="showMessage()">Click Me!</button>
+  <div class="message" id="msg">Thanks for visiting! 🚀</div>
+
+  <script>
+    function showMessage() {
+      const msg = document.getElementById("msg");
+      if (msg.style.opacity === "1") {
+        msg.style.opacity = 0;
+      } else {
+        msg.style.opacity = 1;
+      }
+    }
+  </script>
+</body>
+</html>
